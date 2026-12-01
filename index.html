@@ -9,22 +9,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <!-- Внешний файл стилей CSS -->
   <link rel="stylesheet" href="style.css">
-
-  <!-- Yandex.Metrika counter -->
-  <script type="text/javascript">
-      (function(m,e,t,r,i,k,a){
-          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-          m[i].l=1*new Date();
-          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114257109', 'ym');
-
-      ym(114257109, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-  </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/114257109" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-  <!-- /Yandex.Metrika counter -->
 </head>
-<body>
+<body data-device="base">
 
   <!-- ==================== HEADER ==================== -->
   <header>
@@ -35,7 +21,7 @@
       </button>
 
       <a href="#" class="logo">
-        <i class="fa-solid fa-microchip text-nvidia"></i> CTX-10 CABLE TESTER
+        <i class="fa-solid fa-microchip text-nvidia"></i> CTX-10 <span class="logo-suffix">CABLE TESTER</span>
       </a>
 
       <nav>
@@ -59,22 +45,33 @@
 
   <!-- ==================== HERO SECTION ==================== -->
   <section id="hero">
+    <!-- Переключатель моделей -->
+    <div class="device-switch" role="group" aria-label="Выбор модели тестера">
+      <button type="button" class="device-switch-btn active" data-device-btn="base" aria-pressed="true">
+        <span class="device-switch-name">CTX-10</span>
+        <span class="device-switch-desc">OLED 0,96″ · один профиль</span>
+      </button>
+      <button type="button" class="device-switch-btn" data-device-btn="pro" aria-pressed="false">
+        <span class="device-switch-name">CTX-10 PRO</span>
+        <span class="device-switch-desc">OLED 2,4″ · LONG / SHORT</span>
+      </button>
+    </div>
+
     <div class="hero-container">
-      <div class="hero-content">
+      <div class="hero-content device-block" data-device="base">
         <div class="hero-badge-top">
-          <i class="fa-solid fa-bolt"></i> ARDUINO PLATFORM 
+          <i class="fa-solid fa-bolt"></i> ARDUINO PLATFORM
         </div>
         <h1 class="hero-title">
           CTX-10 Кабельный <br><span class="text-nvidia nvidia-glow">Тестер</span>
         </h1>
         <p class="hero-description">
-          Автоматическая проверка до 9+(GND) жил одновременно. 
-          
+          Автоматическая проверка до 9+(GND) жил одновременно.
+
           Двухсторонняя проверка (Master-Slave), мгновенное обнаружение КЗ, пересортицы и обрывов.
         </p>
 
         <div class="hero-buttons">
-          <!-- Кнопка перехода на Авито в главном баннере -->
           <a href="https://www.avito.ru/tutaev/remont_i_stroitelstvo/tester_dlya_prozvonki_mnogozhilnyh_kabeley_8276379716" target="_blank" class="btn-buy-link">
             <button class="btn-buy hero-btn-main">
               <i class="fa-solid fa-bag-shopping"></i> Заказать
@@ -83,14 +80,37 @@
           <a href="#simulator" class="btn-sim-link">
             <i class="fa-solid fa-play"></i> Запустить симулятор
           </a>
-          <!-- Кнопка руководства пользователя -->
-          <a href="Manual_CTX-10.docx" class="btn-sim-link" download="Руководство_по_эксплуатации_CTX-10.docx">
+          <a href="manual.html" class="btn-sim-link">
             <i class="fa-solid fa-book"></i> Руководство пользователя
           </a>
         </div>
       </div>
 
-      <div class="hero-badges">
+      <div class="hero-content device-block" data-device="pro">
+        <div class="hero-badge-top">
+          <i class="fa-solid fa-display"></i> OLED 2,4″ · ДВА ПРОФИЛЯ
+        </div>
+        <h1 class="hero-title">
+          CTX-10 PRO Кабельный <br><span class="text-nvidia nvidia-glow">Тестер</span>
+        </h1>
+        <p class="hero-description">
+          Тот же автоматический цикл проверки до 9+(GND) жил, но с крупным экраном 2,4″
+          и двумя профилями: LONG для трасс до ~300 м и SHORT для коротких линий до ~100 м.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="https://www.avito.ru/tutaev/remont_i_stroitelstvo/tester_dlya_prozvonki_mnogozhilnyh_kabeley_8276379716" target="_blank" class="btn-buy-link">
+            <button class="btn-buy hero-btn-main">
+              <i class="fa-solid fa-bag-shopping"></i> Заказать
+            </button>
+          </a>
+          <a href="#simulator" class="btn-sim-link">
+            <i class="fa-solid fa-play"></i> Запустить симулятор
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-badges device-block" data-device="base">
         <div class="card">
           <div class="card-title"><i class="fa-solid fa-bolt text-nvidia"></i> Высокая скорость</div>
           <p class="card-text">Проверка 10-жильного кабеля менее чем за 1 секунду вместо 5 минут вручную.</p>
@@ -104,6 +124,21 @@
           <p class="card-text">5 неодимовых магнитов на корпусе для удобной фиксации на металлоконструкциях.</p>
         </div>
       </div>
+
+      <div class="hero-badges device-block" data-device="pro">
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-display text-nvidia"></i> Экран 2,4″</div>
+          <p class="card-text">Крупная индикация каждой жилы, заряда и активного профиля — видно с расстояния, без наклона к прибору.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-sliders text-nvidia"></i> Два профиля</div>
+          <p class="card-text">LONG — до ~300 м, SHORT — до ~100 м. Переключение двойным нажатием кнопки поворота экрана.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-shield-halved text-nvidia"></i> Фильтрация помех</div>
+          <p class="card-text">Голосование по 3 замерам, автоматический повтор цикла при срыве синхронизации и КЗ только после двух циклов подряд.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -112,54 +147,109 @@
     <div class="section-subtitle">ВНЕШНИЙ ВИД И КОНСТРУКЦИЯ</div>
     <div class="section-title"><i class="fa-solid fa-camera text-nvidia"></i> Фотографии готового прибора</div>
 
-    <div class="grid-2 gallery-grid">
-      <div class="photo-card">
-        <div class="photo-img-wrapper">
-          <img src="F1.jpg" alt="Кабельный тестер — внешний вид">
+    <div class="device-block" data-device="base">
+      <div class="grid-2 gallery-grid">
+        <div class="photo-card">
+          <div class="photo-img-wrapper">
+            <img src="F1.jpg" alt="Кабельный тестер — внешний вид">
+          </div>
+          <div class="card-title"><i class="fa-solid fa-camera text-nvidia"></i> Внешний вид</div>
+          <p class="card-text">
+            Прочный защитный корпус с неодимовыми магнитами и удобным доступом к дисплею и органам управления.
+          </p>
         </div>
-        <div class="card-title"><i class="fa-solid fa-camera text-nvidia"></i> Внешний вид</div>
-        <p class="card-text">
-          Прочный защитный корпус с неодимовыми магнитами и удобным доступом к дисплею и органам управления.
-        </p>
+
+        <div class="photo-card">
+          <div class="photo-img-wrapper">
+            <img src="F2.png" alt="Кабельный тестер — подключение">
+          </div>
+          <div class="card-title"><i class="fa-solid fa-cube text-nvidia"></i> Эргономичный 3D-корпус</div>
+          <p class="card-text">
+            Высококачественный прочный защитный корпус, разработанный и напечатанный на 3D-принтере.
+          </p>
+        </div>
       </div>
-      
-      <div class="photo-card">
-        <div class="photo-img-wrapper">
-          <img src="F2.png" alt="Кабельный тестер — подключение">
+
+      <div class="grid-2 gallery-grid">
+        <div class="photo-card">
+          <div class="photo-img-wrapper">
+            <img src="F3.jpg" alt="Кабельный тестер — внешний вид">
+          </div>
+          <div class="card-title"><i class="fa-solid fa-toggle-on text-nvidia"></i> Управление</div>
+          <p class="card-text">
+               Быстроразжимные клеммники WAGO для моментального подключения жил кабелей без паяльников и винтов.
+                <br><br>
+               Кнопка включения, кнопка поворота экрана, индикатор зарядки.
+          </p>
         </div>
-        <div class="card-title"><i class="fa-solid fa-cube text-nvidia"></i> Эргономичный 3D-корпус</div>
-        <p class="card-text">
-          Высококачественный прочный защитный корпус, разработанный и напечатанный на 3D-принтере.
-        </p>
+
+        <div class="photo-card">
+          <div class="photo-img-wrapper">
+            <img src="F4.jpg" alt="Кабельный тестер — подключение">
+          </div>
+          <div class="card-title"><i class="fa-solid fa-plug text-nvidia"></i> Автономная работа</div>
+          <p class="card-text">
+            Аккумулятор емкостью 3000 мАч обеспечивает до 90 часов непрерывной работы устройства.
+             <br><br>
+            Зарядка осуществляется через порт Type-C.
+          </p>
+        </div>
       </div>
     </div>
 
-    <div class="grid-2 gallery-grid">
-      <div class="photo-card">
-        <div class="photo-img-wrapper">
-          <img src="F3.jpg" alt="Кабельный тестер — внешний вид">
+    <div class="device-block" data-device="pro">
+      <div class="grid-2 gallery-grid">
+        <div class="photo-card">
+          <div class="photo-img-wrapper photo-placeholder">
+            <i class="fa-regular fa-image"></i>
+            <span>Фото CTX-10 PRO</span>
+          </div>
+          <div class="card-title"><i class="fa-solid fa-display text-nvidia"></i> Экран 2,4″</div>
+          <p class="card-text">
+            Крупный дисплей: раскладка жил, заряд аккумулятора и текущий профиль читаются
+            с расстояния, без наклона к прибору.
+          </p>
         </div>
-        <div class="card-title"><i class="fa-solid fa-toggle-on text-nvidia"></i> Управление</div>
-        <p class="card-text">
-             Быстроразжимные клеммники WAGO для моментального подключения жил кабелей без паяльников и винтов.
-              <br><br>
-             Кнопка включения, кнопка поворота экрана, индикатор зарядки.
-        </p>
+
+        <div class="photo-card">
+          <div class="photo-img-wrapper photo-placeholder">
+            <i class="fa-regular fa-image"></i>
+            <span>Фото экрана</span>
+          </div>
+          <div class="card-title"><i class="fa-solid fa-sliders text-nvidia"></i> Профиль на экране</div>
+          <p class="card-text">
+            В строке состояния отображается активный профиль — LONG или SHORT, а также
+            значок блокировки, если профиль защищён от случайного переключения.
+          </p>
+        </div>
       </div>
 
-      <div class="photo-card">
-        <div class="photo-img-wrapper">
-          <img src="F4.jpg" alt="Кабельный тестер — подключение">
+      <div class="grid-2 gallery-grid">
+        <div class="photo-card">
+          <div class="photo-img-wrapper photo-placeholder">
+            <i class="fa-regular fa-image"></i>
+            <span>Фото корпуса</span>
+          </div>
+          <div class="card-title"><i class="fa-solid fa-cube text-nvidia"></i> Корпус</div>
+          <p class="card-text">
+            Увеличенный 3D-печатный PETG-корпус 100×72×34 мм под экран 2,4″. Клеммники WAGO, кнопки
+            и неодимовые магниты — как у базовой версии.
+          </p>
         </div>
-        <div class="card-title"><i class="fa-solid fa-plug text-nvidia"></i> Автономная работа</div>
-        <p class="card-text">
-          Аккумулятор емкостью 3000 мАч обеспечивает до 90 часов непрерывной работы устройства. 
-           <br><br>
-          Зарядка осуществляется через порт Type-C.
-        </p>
+
+        <div class="photo-card">
+          <div class="photo-img-wrapper photo-placeholder">
+            <i class="fa-regular fa-image"></i>
+            <span>Фото в работе</span>
+          </div>
+          <div class="card-title"><i class="fa-solid fa-plug text-nvidia"></i> Работа в щите</div>
+          <p class="card-text">
+            Магнитное крепление и поворот изображения на 180° остаются — работать можно
+            с любой стороны шкафа.
+          </p>
+        </div>
       </div>
     </div>
-
   </section>
 
   <!-- ==================== VIDEO SECTION ==================== -->
@@ -167,7 +257,7 @@
     <div class="section-subtitle">ДЕМОНСТРАЦИЯ РАБОТЫ</div>
     <div class="section-title"><i class="fa-solid fa-video text-nvidia"></i> Видео работы устройства</div>
 
-    <div class="video-card">
+    <div class="video-card device-block" data-device="base">
       <div class="video-wrapper">
         <video controls poster="F1.jpg" preload="metadata">
           <source src="video.mp4" type="video/mp4">
@@ -179,23 +269,40 @@
         Наглядная демонстрация тестирования многожильного кабеля, работы Master-Slave модулей и быстрого обнаружения неисправностей.
       </p>
     </div>
+
+    <div class="video-card device-block" data-device="pro">
+      <div class="video-wrapper">
+        <div class="video-placeholder">
+          <i class="fa-regular fa-circle-play"></i>
+          <span>Видео CTX-10 PRO появится позже</span>
+        </div>
+      </div>
+      <div class="card-title"><i class="fa-solid fa-play text-nvidia"></i> Обзор CTX-10 PRO</div>
+      <p class="card-text">
+        Покажем работу профилей LONG и SHORT, переключение блокировки и чтение результата
+        на крупном экране.
+      </p>
+    </div>
   </section>
 
   <!-- ==================== SIMULATOR SECTION ==================== -->
   <section id="simulator" class="simulator-section">
     <div class="section-subtitle">ИНТЕРАКТИВНЫЙ СИМУЛЯТОР ДИСПЛЕЯ</div>
     <div class="section-title"><i class="fa-solid fa-desktop text-nvidia"></i> Диагностика ошибок в реальном времени</div>
-    <p class="simulator-desc">Нажимайте на кнопки справа, чтобы протестировать реакцию дисплея на различные варианты неисправности кабеля:</p>
+    <p class="simulator-desc">
+      <span class="device-block" data-device="base">Нажимайте на кнопки справа, чтобы протестировать реакцию дисплея на различные варианты неисправности кабеля:</span>
+      <span class="device-block" data-device="pro">Нажимайте на кнопки справа: неисправности кабеля, переключение профиля LONG/SHORT, блокировка и экран TESTER INFO — как на реальном приборе.</span>
+    </p>
 
     <div class="simulator-wrapper">
-      
+
       <!-- Interactive OLED Display Screen -->
       <div class="oled-wrapper">
         <div id="oledScreen" class="oled-container">
-          <div class="oled-header">
+          <div class="oled-header" id="oledHeader">
             <span id="oledRole">MASTER</span>
-            <span id="oledBat">98% 4.1V</span>
-            <span id="oledBatIcon">[====|]</span>
+            <span id="oledProfile" class="oled-profile"><span id="oledProfileName">LONG</span><i id="oledLock" class="fa-solid fa-lock" style="display:none"></i></span>
+            <span class="oled-battery"><span id="oledBat">98%</span><span id="oledBatIcon">[====|]</span></span>
           </div>
 
           <div id="oledAlert" class="oled-alert">
@@ -205,15 +312,19 @@
           <div id="oledGrid" class="oled-grid">
             <!-- Dynamic JS injection -->
           </div>
+
+          <div id="oledMessage" class="oled-message"></div>
         </div>
 
         <div class="oled-caption">
-          <i class="fa-solid fa-circle-dot"></i> Эмуляция экрана OLED 0.96" (128x64px)
+          <i class="fa-solid fa-circle-dot"></i>
+          <span class="device-block" data-device="base">Эмуляция экрана OLED 0,96" (128x64px)</span>
+          <span class="device-block" data-device="pro">Эмуляция экрана OLED 2,4" — CTX-10 PRO</span>
         </div>
       </div>
 
-      <!-- Control Buttons -->
-      <div class="sim-controls">
+      <!-- Control Buttons: CTX-10 -->
+      <div class="sim-controls device-block" data-device="base">
         <p class="sim-controls-title">Выберите режим проверки:</p>
 
         <button id="btnOk" class="sim-btn" onclick="setSimMode('ok')">
@@ -236,6 +347,63 @@
           <i class="fa-solid fa-power-off" style="color: #888;"></i> Второе устройство (Slave) отключено
         </button>
 
+        <p class="sim-controls-title" style="margin-top: 8px;">Дополнительные экраны:</p>
+
+        <button id="btnInfo" class="sim-btn" onclick="showBaseInfo()">
+          <i class="fa-solid fa-circle-info" style="color: #8fa894;"></i> TESTER INFO (3 нажатия кнопки)
+        </button>
+
+        <button id="btnRetry" class="sim-btn" onclick="restartBaseCycle()">
+          <i class="fa-solid fa-arrows-rotate" style="color: #76b900;"></i> Удержание 2–3 с: перезапуск цикла (RETRY)
+        </button>
+
+        <button class="sim-btn rotate-btn" onclick="toggleRotateScreen()">
+          <i class="fa-solid fa-rotate"></i> Повернуть экран (180°)
+        </button>
+      </div>
+
+      <!-- Control Buttons: CTX-10 PRO -->
+      <div class="sim-controls device-block" data-device="pro">
+        <p class="sim-controls-title">Проверка кабеля:</p>
+
+        <button id="proBtnOk" class="sim-btn active" onclick="setProMode('ok')">
+          <i class="fa-solid fa-circle-check" style="color: #00e676;"></i> Все 10 жил исправны
+        </button>
+
+        <button id="proBtnSwap" class="sim-btn" onclick="setProMode('swap')">
+          <i class="fa-solid fa-right-left-long" style="color: #ffb70d;"></i> Пересортица (4>7)
+        </button>
+
+        <button id="proBtnShort" class="sim-btn" onclick="setProMode('short')">
+          <i class="fa-solid fa-bolt" style="color: #ff3333;"></i> Короткое замыкание (5-6)
+        </button>
+
+        <button id="proBtnOpen" class="sim-btn" onclick="setProMode('open')">
+          <i class="fa-solid fa-scissors" style="color: #ff5252;"></i> Обрыв жилы #3
+        </button>
+
+        <button id="proBtnSlave" class="sim-btn" onclick="setProMode('slave_off')">
+          <i class="fa-solid fa-power-off" style="color: #888;"></i> Второе устройство (Slave) отключено
+        </button>
+
+        <button id="proBtnRetry" class="sim-btn" onclick="restartProCycle()">
+          <i class="fa-solid fa-arrows-rotate" style="color: #76b900;"></i> Удержание 2–3 с: перезапуск цикла (RETRY)
+        </button>
+
+        <p class="sim-controls-title" style="margin-top: 8px;">Профиль и блокировка:</p>
+
+        <button id="proBtnProfile" class="sim-btn" onclick="toggleProProfile()">
+          <i class="fa-solid fa-sliders" style="color: #76b900;"></i> Профиль LONG / SHORT (двойное нажатие)
+        </button>
+
+        <button id="proBtnLock" class="sim-btn" onclick="toggleProLock()">
+          <i class="fa-solid fa-lock" style="color: #ffb70d;"></i> Блокировка профиля (в TESTER INFO)
+        </button>
+
+        <button id="proBtnInfo" class="sim-btn" onclick="showProInfo()">
+          <i class="fa-solid fa-circle-info" style="color: #8fa894;"></i> Информация об устройстве
+        </button>
+
         <button class="sim-btn rotate-btn" onclick="toggleRotateScreen()">
           <i class="fa-solid fa-rotate"></i> Повернуть экран (180°)
         </button>
@@ -249,7 +417,7 @@
     <div class="section-subtitle">КЛЮЧЕВЫЕ ВОЗМОЖНОСТИ</div>
     <div class="section-title"><i class="fa-solid fa-microchip text-nvidia"></i> Функции устройства</div>
 
-    <div class="grid-2 features-grid">
+    <div class="grid-2 features-grid device-block" data-device="base">
       <div class="card">
         <div class="card-title"><i class="fa-solid fa-diagram-project"></i> Двухсторонняя проверка</div>
         <p class="card-desc">
@@ -293,52 +461,146 @@
         </p>
       </div>
     </div>
+
+    <div class="grid-2 features-grid device-block" data-device="pro">
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-display"></i> Крупный экран 2,4″</div>
+        <p class="card-desc">
+          Раскладка жил, заряд аккумулятора и активный профиль выводятся крупно — результат видно
+          с расстояния, не поднося прибор к лицу.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-sliders"></i> Профили LONG и SHORT</div>
+        <p class="card-desc">
+          LONG — слот 60 мс, трассы до ~300 м. SHORT — слот 30 мс, линии до ~100 м.
+          Профиль выбирается под длину кабеля, чтобы длинные трассы не рвались, а короткие проверялись быстро.
+          Ширина синхроимпульса кодирует профиль и блокировку, поэтому оба модуля переключаются на новый цикл одновременно.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-lock"></i> Переключение и блокировка профиля</div>
+        <p class="card-desc">
+          Двойное нажатие кнопки поворота экрана меняет профиль. Блокировка включается двойным нажатием
+          на экране TESTER INFO и сохраняется в EEPROM — случайно сбить настройку не получится.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-shield-halved"></i> Устойчивость к помехам</div>
+        <p class="card-desc">
+          Решение по жиле принимается голосованием трёх замеров, при срыве синхронизации цикл повторяется
+          автоматически, а КЗ показывается только после двух циклов подряд.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-diagram-project"></i> Двухсторонняя проверка</div>
+        <p class="card-desc">
+          Оба модуля отправляют и принимают тестовые импульсы: результат раскладки виден одновременно
+          на экранах Master и Slave.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-rotate"></i> Поворот и энергосбережение</div>
+        <p class="card-desc">
+          Кнопка поворота переворачивает изображение на 180°, удержание 2–3 секунды перезапускает цикл,
+          а через 3 минуты бездействия экран гаснет.
+        </p>
+      </div>
+    </div>
   </section>
 
   <!-- ==================== COMPARISON SECTION ==================== -->
   <section id="comparison">
-    <div class="section-subtitle">ЭФФЕКТИВНОСТЬ В СРАВНЕНИИ</div>
-    <div class="section-title"><i class="fa-solid fa-code-compare text-nvidia"></i> CTX-10 Кабельный тестер vs Мультиметр</div>
+    <div class="section-subtitle">СРАВНЕНИЕ МОДЕЛЕЙ</div>
+    <div class="section-title"><i class="fa-solid fa-code-compare text-nvidia"></i> CTX-10 и CTX-10 PRO vs Мультиметр</div>
 
     <div class="table-container">
-      <table class="nvidia-table">
+      <table class="nvidia-table compare-table">
         <thead>
           <tr>
             <th>Критерий / Параметр</th>
-            <th>Классический Мультиметр</th>
-            <th class="accent-col"><i class="fa-solid fa-check"></i> CTX-10 Тестер </th>
+            <th>Мультиметр</th>
+            <th>CTX-10</th>
+            <th class="accent-col"><i class="fa-solid fa-check"></i> CTX-10 PRO</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><b>Необходимый персонал</b></td>
             <td>2 человека (или 1 с перебежками)</td>
+            <td>1 человек</td>
             <td><b class="accent-text">1 человек</b></td>
           </tr>
           <tr>
             <td><b>Время проверки 10 жил</b></td>
             <td>3–5 минут</td>
-            <td><b class="accent-text">Меньше 1 секунды</b> (~0.5с цикл)</td>
+            <td>Меньше 1 секунды (~0,5 с)</td>
+            <td><b class="accent-text">0,5 с (SHORT) / 1,6 с (LONG)</b></td>
+          </tr>
+          <tr>
+            <td><b>Дисплей</b></td>
+            <td>Есть, сегментный ЖК-дисплей</td>
+            <td>OLED 0,96″ (128×64)</td>
+            <td><b class="accent-text">OLED 2,4″</b></td>
+          </tr>
+          <tr>
+            <td><b>Корпус</b></td>
+            <td>Корпус прибора</td>
+            <td>100×66×33 мм</td>
+            <td><b class="accent-text">100×72×34 мм</b></td>
+          </tr>
+          <tr>
+            <td><b>Профили тестирования</b></td>
+            <td>—</td>
+            <td>Один, фиксированные тайминги</td>
+            <td><b class="accent-text">LONG — до ~300 м, SHORT — до ~100 м</b></td>
+          </tr>
+          <tr>
+            <td><b>Переключение профиля</b></td>
+            <td>—</td>
+            <td>—</td>
+            <td>Двойное нажатие кнопки поворота</td>
+          </tr>
+          <tr>
+            <td><b>Блокировка профиля</b></td>
+            <td>—</td>
+            <td>—</td>
+            <td>Из экрана TESTER INFO, в EEPROM</td>
           </tr>
           <tr>
             <td><b>Поиск пересортицы жил</b></td>
             <td>Ручная маркировка каждой жилы</td>
-            <td><b class="accent-text">Автоматическая карта</b> (напр. 2>3 !)</td>
+            <td>Автоматическая карта</td>
+            <td><b class="accent-text">Автоматическая карта</b></td>
           </tr>
           <tr>
             <td><b>Двухсторонняя индикация</b></td>
-            <td>Результат только у одного оператора</td>
-            <td><b class="accent-text">Отображается на обоих OLED</b></td>
+            <td>Результат у одного оператора</td>
+            <td>На обоих OLED</td>
+            <td><b class="accent-text">На обоих OLED</b></td>
           </tr>
           <tr>
             <td><b>Проверка на КЗ</b></td>
-            <td>Поочередная прозвонка пар</td>
-            <td><b class="accent-text">Мгновенный опрос всех жил</b></td>
+            <td>Поочерёдная прозвонка пар</td>
+            <td>Мгновенный опрос всех жил</td>
+            <td><b class="accent-text">Мгновенно, фильтр от помех</b></td>
+          </tr>
+          <tr>
+            <td><b>Помехи от оборудования</b></td>
+            <td>Ложные показания на фоне</td>
+            <td>Базовый опрос линий</td>
+            <td><b class="accent-text">Голосование по 3 замерам</b></td>
           </tr>
           <tr>
             <td><b>Эргономика в щите</b></td>
             <td>Нужно держать 2 щупа</td>
-            <td><b class="accent-text">Зажимы WAGO + Магниты на задней стороне корпуса</b></td>
+            <td>WAGO + магниты на корпусе</td>
+            <td><b class="accent-text">WAGO + магниты на корпусе</b></td>
           </tr>
         </tbody>
       </table>
@@ -350,7 +612,7 @@
     <div class="section-subtitle">СПЕЦИФИКАЦИЯ И КОНСТРУКТИВ</div>
     <div class="section-title"><i class="fa-solid fa-sliders text-nvidia"></i> Технические характеристики</div>
 
-    <div class="grid-3 specs-grid">
+    <div class="grid-3 specs-grid device-block" data-device="base">
       <div class="card spec-card">
         <i class="fa-solid fa-ethernet text-nvidia spec-icon"></i>
         <div class="spec-value">10 Каналов</div>
@@ -366,7 +628,7 @@
       <div class="card spec-card">
         <i class="fa-solid fa-ruler-combined text-nvidia spec-icon"></i>
         <div class="spec-value">100×66×33 мм</div>
-        <div class="spec-desc">Компактный 3D-печатный PETG корпус.  5 неодимовых магнитов на задней стенке.</div>
+        <div class="spec-desc">Компактный 3D-печатный PETG корпус.  5 неодимовых магнитов на задней стенке. Текст на корпусе — белый.</div>
       </div>
 
       <div class="card spec-card">
@@ -387,12 +649,51 @@
         <div class="spec-desc">Микроконтроллер с оптимизированным циклом алгоритма опроса линий менее 500 мс.</div>
       </div>
     </div>
+
+    <div class="grid-3 specs-grid device-block" data-device="pro">
+      <div class="card spec-card">
+        <i class="fa-solid fa-ethernet text-nvidia spec-icon"></i>
+        <div class="spec-value">10 Каналов</div>
+        <div class="spec-desc">9 сигнальных линий + GND — как у базовой версии.</div>
+      </div>
+
+      <div class="card spec-card">
+        <i class="fa-solid fa-display text-nvidia spec-icon"></i>
+        <div class="spec-value">OLED 2,4"</div>
+        <div class="spec-desc">Крупный дисплей вместо 0,96". Поворот изображения на 180°.</div>
+      </div>
+
+      <div class="card spec-card">
+        <i class="fa-solid fa-cube text-nvidia spec-icon"></i>
+        <div class="spec-value">Корпус PRO</div>
+        <div class="spec-desc">100×72×34 мм — увеличен под экран 2,4". 3D-печать PETG, 5 неодимовых магнитов. Текст на корпусе — белый.</div>
+      </div>
+
+      <div class="card spec-card">
+        <i class="fa-solid fa-battery-three-quarters text-nvidia spec-icon"></i>
+        <div class="spec-value">3000 мАч</div>
+        <div class="spec-desc">Сменный аккумулятор 18650, та же плата зарядки Type-C.</div>
+      </div>
+
+      <div class="card spec-card">
+        <i class="fa-solid fa-plug-circle-check text-nvidia spec-icon"></i>
+        <div class="spec-value">WAGO Клеммы</div>
+        <div class="spec-desc">Быстроразжимные зажимы для подключения жил без инструментов.</div>
+      </div>
+
+      <div class="card spec-card">
+        <i class="fa-solid fa-microchip text-nvidia spec-icon"></i>
+        <div class="spec-value">Arduino</div>
+        <div class="spec-desc">Та же платформа и кнопки управления.</div>
+      </div>
+    </div>
   </section>
 
   <!-- ==================== REVIEWS SECTION ==================== -->
   <section id="reviews">
     <div class="section-subtitle">ОТЗЫВЫ ВЛАДЕЛЬЦЕВ</div>
     <div class="section-title"><i class="fa-solid fa-comments text-nvidia"></i> Отзывы</div>
+    <p class="section-intro">Отзыв владельца относится к обеим версиям прибора — CTX-10 и CTX-10 PRO.</p>
 
     <div class="reviews-grid grid-2">
       <div class="card review-card">
@@ -420,8 +721,7 @@
     <div class="section-subtitle">ПРОШИВКА И ОБНОВЛЕНИЯ</div>
     <div class="section-title"><i class="fa-solid fa-clock-rotate-left text-nvidia"></i> История изменений</div>
 
-    <div class="changelog-list">
-
+    <div class="changelog-list device-block" data-device="base">
       <div class="card changelog-item">
         <div class="changelog-header">
           <span class="changelog-version text-nvidia">v1.2</span>
@@ -431,7 +731,6 @@
           <li>Добавлена вторая страница с полной информацией об устройстве, переход осуществляется по нажатию кнопки поворота экрана 3 раза</li>
         </ul>
       </div>
-
 
       <div class="card changelog-item">
         <div class="changelog-header">
@@ -458,33 +757,86 @@
           <li>Индикация заряда аккумулятора</li>
         </ul>
       </div>
-      <!-- Добавляйте новые версии сверху по мере выхода обновлений -->
+    </div>
+
+    <div class="changelog-list device-block" data-device="pro">
+      <div class="card changelog-item">
+        <div class="changelog-header">
+          <span class="changelog-version text-nvidia">v1.2+</span>
+          <span class="changelog-date">Текущая версия PRO</span>
+        </div>
+        <ul class="changelog-changes">
+          <li>Профили тестирования LONG (слот 60 мс, до ~300 м) и SHORT (слот 30 мс, до ~100 м)</li>
+          <li>Синхронизация циклов: ширина синхроимпульса кодирует профиль и блокировку, оба модуля переключаются одновременно</li>
+          <li>Переключение профиля двойным нажатием кнопки поворота экрана</li>
+          <li>Блокировка профиля из экрана TESTER INFO, состояние хранится в EEPROM</li>
+          <li>Повтор цикла при срыве синхронизации перед выводом ошибки</li>
+          <li>Фильтрация помех: голосование по 3 замерам, КЗ после двух циклов подряд</li>
+          <li>Крупный экран 2,4″</li>
+        </ul>
+      </div>
+
+      <div class="card changelog-item">
+        <div class="changelog-header">
+          <span class="changelog-version text-nvidia">v1.2</span>
+          <span class="changelog-date">Текущая версия CTX-10</span>
+        </div>
+        <ul class="changelog-changes">
+          <li>Добавлена вторая страница с полной информацией об устройстве, переход осуществляется по нажатию кнопки поворота экрана 3 раза</li>
+        </ul>
+      </div>
+
+      <div class="card changelog-item">
+        <div class="changelog-header">
+          <span class="changelog-version text-nvidia">v1.1</span>
+          <span class="changelog-date">Предыдущая версия</span>
+        </div>
+        <ul class="changelog-changes">
+          <li>Значительно ускорена реакция кнопки поворота экрана</li>
+          <li>Перезапуск цикла тестирования удержанием кнопки поворота 2–3 секунды</li>
+          <li>Общая оптимизация кода прошивки</li>
+        </ul>
+      </div>
+
+      <div class="card changelog-item">
+        <div class="changelog-header">
+          <span class="changelog-version text-nvidia">v1.0</span>
+          <span class="changelog-date">Первый релиз</span>
+        </div>
+        <ul class="changelog-changes">
+          <li>Двухсторонняя проверка Master-Slave до 10 жил (9 + GND)</li>
+          <li>Обнаружение КЗ, обрывов и пересортицы</li>
+          <li>Поворот OLED-дисплея на 180°</li>
+          <li>Автоотключение экрана через 3 минуты бездействия</li>
+          <li>Индикация заряда аккумулятора</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- ==================== FOOTER ==================== -->
   <footer>
-  <div class="footer-info">
-    Разработчик: <b>NKS Lab</b>
-    <span class="footer-separator">|</span>
-    Модель: <b class="text-nvidia">CTX-10</b>
-    <span class="footer-separator">|</span>
-    Версия прошивки: <b class="text-nvidia">v1.2</b>
-  </div>
+    <div class="footer-info">
+      Разработчик: <b>NKS Lab</b>
+      <span class="footer-separator">|</span>
+      Модель: <b class="text-nvidia device-block" data-device="base">CTX-10</b><b class="text-nvidia device-block" data-device="pro">CTX-10 PRO</b>
+      <span class="footer-separator">|</span>
+      Версия прошивки: <b class="text-nvidia">v1.2<span class="device-block" data-device="pro">+</span></b>
+    </div>
 
-  <div class="footer-links">
-    <a href="https://t.me/CableTesterOfficial"
-       target="_blank"
-       rel="noopener noreferrer">
-      <i class="fa-brands fa-telegram"></i>
-      Telegram
-    </a>
-  </div>
+    <div class="footer-links">
+      <a href="https://t.me/CableTesterOfficial"
+         target="_blank"
+         rel="noopener noreferrer">
+        <i class="fa-brands fa-telegram"></i>
+        Telegram
+      </a>
+    </div>
 
-  <div class="footer-copy">
-    © 2026 Все права защищены.
-  </div>
-</footer>
+    <div class="footer-copy">
+      © 2026 Все права защищены.
+    </div>
+  </footer>
 
   <!-- Внешний файл скриптов JavaScript -->
   <script src="script.js"></script>

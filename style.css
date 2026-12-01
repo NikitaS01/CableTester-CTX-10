@@ -178,6 +178,11 @@ section {
   margin: 0 auto;
 }
 
+/* Первый экран начинается сразу под переключателем моделей */
+#hero {
+  padding-top: 40px;
+}
+
 .section-title {
   font-size: 32px;
   font-weight: 800;
@@ -257,7 +262,6 @@ section {
   align-items: center;
   justify-content: space-between;
   gap: 48px;
-  min-height: 80vh;
 }
 
 .hero-content { 
@@ -454,6 +458,13 @@ section {
   font-weight: 700;
 }
 
+/* Процент заряда держим вплотную к иконке АКБ */
+.oled-battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .oled-alert {
   color: #ff3333;
   font-weight: 800;
@@ -565,6 +576,12 @@ section {
   border-collapse: collapse;
   font-size: 15px;
   min-width: 600px;
+}
+
+/* Сравнение трёх вариантов: четыре колонки */
+.compare-table {
+  min-width: 760px;
+  font-size: 14px;
 }
 
 .nvidia-table th {
@@ -760,6 +777,21 @@ footer {
    ========================================================================== 
 */
 
+@media (max-width: 1150px) {
+  /* Меню из 8 пунктов не помещается в шапку на планшетах */
+  .logo-suffix {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 900px) {
   header {
     padding: 12px 16px;
@@ -776,11 +808,39 @@ footer {
   .logo {
     font-size: 15px;
     gap: 6px;
+    margin-right: 8px;
   }
 
-  .btn-buy {
-    padding: 7px 12px;
-    font-size: 12px;
+  .logo-suffix {
+    display: none;
+  }
+
+  /* Кнопка в шапке остаётся компактной, но по высоте как кнопка меню */
+  .header-main > .btn-buy-link .btn-buy {
+    height: 41px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  /* Кнопки в первом экране — на всю ширину и одинаковой высоты */
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero-buttons .btn-buy-link {
+    display: block;
+  }
+
+  .hero-buttons .btn-buy,
+  .hero-buttons .btn-sim-link {
+    width: 100%;
+    justify-content: center;
+    min-height: 50px;
+    padding: 13px 20px;
+    font-size: 15px;
+    text-align: center;
   }
 
   /* Выпадающее мобильное меню в шапке */
@@ -854,4 +914,200 @@ footer {
 .btn-buy-link {
   text-decoration: none;
   display: inline-block;
+}
+/* 
+   ==========================================================================
+   ПЕРЕКЛЮЧАТЕЛЬ МОДЕЛЕЙ (CTX-10 / CTX-10 PRO)
+   ========================================================================== 
+*/
+
+.device-switch {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  max-width: 720px;
+  padding: 8px;
+  margin-bottom: 20px;
+  background: rgba(15, 25, 18, 0.7);
+  border: 1px solid rgba(118, 185, 0, 0.25);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.device-switch-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #a2b8a6;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.device-switch-btn:hover {
+  color: #e0eadd;
+}
+
+.device-switch-btn.active {
+  background: rgba(118, 185, 0, 0.15);
+  border-color: #76b900;
+  box-shadow: 0 0 18px rgba(118, 185, 0, 0.2);
+}
+
+.device-switch-name {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.device-switch-btn.active .device-switch-name {
+  color: #76b900;
+}
+
+.device-switch-desc {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+/* Показываем контент только выбранной модели */
+body[data-device="base"] .device-block[data-device="pro"],
+body[data-device="pro"] .device-block[data-device="base"] {
+  display: none !important;
+}
+
+.section-intro {
+  color: #8fa894;
+  margin-bottom: 32px;
+  max-width: 760px;
+}
+
+/* Заглушка под фотографии, пока их нет */
+.photo-placeholder {
+  flex-direction: column;
+  gap: 8px;
+  color: #56705c;
+  font-size: 13px;
+  font-weight: 600;
+  border-style: dashed;
+}
+
+.photo-placeholder i {
+  font-size: 28px;
+  color: #3f5a45;
+}
+
+.video-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 320px;
+  color: #56705c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.video-placeholder i {
+  font-size: 36px;
+  color: #3f5a45;
+}
+
+/* PRO: профиль в строке состояния и служебные экраны симулятора */
+.oled-profile {
+  display: none;
+}
+
+body[data-device="pro"] .oled-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.oled-message {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.oled-message.show {
+  display: flex;
+}
+
+.oled-message.info {
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  padding: 0;
+}
+
+.oled-message.info .msg-title {
+  text-align: center;
+  font-weight: 700;
+  border-bottom: 1px dashed rgba(0, 230, 118, 0.4);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+/* Экран TEST PROFILE — заголовок, крупный профиль, параметры внизу */
+.oled-message.profile {
+  justify-content: space-between;
+  gap: 0;
+  padding: 4px 0;
+}
+
+.oled-message.profile .msg-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.msg-big {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.msg-small {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .device-switch {
+    margin-bottom: 16px;
+  }
+
+  .device-switch-btn {
+    padding: 10px 12px;
+  }
+
+  .device-switch-name {
+    font-size: 15px;
+  }
+
+  .device-switch-desc {
+    font-size: 10px;
+  }
+
+  #hero {
+    padding-top: 24px;
+  }
 }

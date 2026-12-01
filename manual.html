@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Руководство по эксплуатации — CTX-10 Кабельный тестер</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Стили страницы руководства */
+    .manual-hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 24px 0;
+    }
+
+    .manual-hero h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .manual-hero p {
+      color: #a2b8a6;
+      font-size: 16px;
+      max-width: 760px;
+    }
+
+    .manual-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 0 24px;
+    }
+
+    .manual-nav a {
+      color: #a2b8a6;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .manual-nav a:hover {
+      color: #76b900;
+    }
+
+    .manual-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 0;
+    }
+
+    .manual-toc {
+      position: sticky;
+      top: 96px;
+      padding: 20px;
+    }
+
+    .manual-toc-title {
+      font-size: 12px;
+      color: #76b900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .manual-toc ol {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 14px;
+    }
+
+    .manual-toc a {
+      color: #b5cbba;
+      text-decoration: none;
+      display: block;
+      padding: 4px 0;
+      line-height: 1.4;
+    }
+
+    .manual-toc a:hover {
+      color: #76b900;
+    }
+
+    .manual-body {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .manual-section {
+      scroll-margin-top: 100px;
+    }
+
+    .manual-section h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      line-height: 1.25;
+    }
+
+    .manual-section h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #76b900;
+      margin: 22px 0 10px;
+    }
+
+    .manual-section h2 + p,
+    .manual-section p {
+      font-size: 15px;
+      color: #b5cbba;
+      line-height: 1.7;
+    }
+
+    .manual-section p + p {
+      margin-top: 10px;
+    }
+
+    .manual-section ul,
+    .manual-section ol {
+      margin-top: 12px;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+      color: #b5cbba;
+      line-height: 1.6;
+    }
+
+    .manual-section ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .manual-section ul li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .manual-section ul li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #76b900;
+      font-weight: 700;
+    }
+
+    .manual-section .table-container {
+      margin-top: 16px;
+    }
+
+    .manual-section .nvidia-table {
+      font-size: 14px;
+    }
+
+    .mono-block {
+      background: #000000;
+      border: 1px solid #1f2d22;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #00e676;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      box-shadow: inset 0 0 18px rgba(0, 230, 118, 0.12);
+    }
+
+    .manual-note {
+      border-left: 3px solid #76b900;
+      background: rgba(118, 185, 0, 0.07);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #b5cbba;
+    }
+
+    .manual-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .manual-actions .btn-sim-link {
+      padding: 12px 22px;
+      font-size: 14px;
+    }
+
+    .manual-bottom {
+      text-align: center;
+      padding: 32px 24px 0;
+    }
+
+    @media (max-width: 900px) {
+      .manual-layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 24px 16px 0;
+        gap: 20px;
+      }
+
+      .manual-toc {
+        position: static;
+      }
+
+      .manual-hero {
+        padding: 32px 16px 0;
+      }
+
+      .manual-hero h1 {
+        font-size: 28px;
+      }
+
+      .manual-nav {
+        margin: 0 8px;
+        gap: 10px;
+      }
+
+      .manual-nav a.manual-doc,
+      .logo-suffix {
+        display: none;
+      }
+
+      .manual-section h2 {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .manual-back span {
+        display: none;
+      }
+
+      .manual-section ul,
+      .manual-section ol,
+      .manual-section p {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-main">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-microchip text-nvidia"></i> CTX-10 <span class="logo-suffix">CABLE TESTER</span>
+      </a>
+
+      <nav class="manual-nav">
+        <a href="index.html" class="manual-back" aria-label="На главную">
+          <i class="fa-solid fa-arrow-left"></i> <span>На главную</span>
+        </a>
+        <a href="Manual_CTX-10.docx" download="Руководство_по_эксплуатации_CTX-10.docx" class="manual-doc">
+          <i class="fa-solid fa-file-word"></i> Скачать .docx
+        </a>
+      </nav>
+
+      <a href="https://www.avito.ru/tutaev/remont_i_stroitelstvo/tester_dlya_prozvonki_mnogozhilnyh_kabeley_8276379716" target="_blank" class="btn-buy-link">
+        <button class="btn-buy"><i class="fa-solid fa-cart-shopping"></i> Заказать</button>
+      </a>
+    </div>
+  </header>
+
+  <div class="manual-hero">
+    <div class="hero-badge-top"><i class="fa-solid fa-book"></i> ДОКУМЕНТАЦИЯ</div>
+    <h1>Руководство по эксплуатации</h1>
+    <p>
+      Кабельный тестер MASTER / SLAVE — руководство пользователя и инструкция.
+      Назначение, подготовка к работе, чтение результатов и устранение неисправностей.
+      Платформа: Arduino. Разработчик: NKS Lab, 2026.
+    </p>
+  </div>
+
+  <div class="manual-layout">
+
+    <aside class="manual-toc card">
+      <div class="manual-toc-title">Содержание</div>
+      <ol>
+        <li><a href="#s1">1. Назначение устройства</a></li>
+        <li><a href="#s2">2. Комплект поставки и внешний вид</a></li>
+        <li><a href="#s3">3. Технические характеристики</a></li>
+        <li><a href="#s4">4. Конструкция и органы управления</a></li>
+        <li><a href="#s5">5. Подготовка к работе</a></li>
+        <li><a href="#s6">6. Порядок проверки кабеля</a></li>
+        <li><a href="#s7">7. Чтение результатов на дисплее</a></li>
+        <li><a href="#s8">8. Возможности и преимущества</a></li>
+        <li><a href="#s9">9. Типичные неисправности</a></li>
+        <li><a href="#s10">10. Требования безопасности</a></li>
+        <li><a href="#s11">11. Правила хранения и ухода</a></li>
+      </ol>
+    </aside>
+
+    <div class="manual-body">
+
+      <article class="card manual-section" id="s1">
+        <h2>1. Назначение устройства</h2>
+        <p>
+          Кабельный тестер MASTER/SLAVE предназначен для автоматической проверки целостности,
+          порядка раскладки (соответствия «жила на входе — жила на выходе») и отсутствия коротких
+          замыканий в многожильных кабелях до 10 контактов (9 сигнальных линий + общий контакт GND).
+        </p>
+        <p>
+          Устройство построено на платформе Arduino и состоит из двух модулей — MASTER и SLAVE,
+          которые подключаются к обоим концам проверяемого кабеля. Оба модуля циклически отправляют
+          и принимают тестовые импульсы, что позволяет видеть корректность раскладки жил одновременно
+          с двух концов кабельной трассы.
+        </p>
+        <p>
+          Тестер выполняет полный автоматический цикл проверки примерно за 0,5 с и выводит результат
+          по каждой жиле на OLED-дисплей обоих модулей. Это полностью заменяет ручную прозвонку
+          мультиметром, которая для 10-жильного кабеля занимает 3–5 минут и требует, как минимум,
+          двух человек (или одного с постоянными перебежками).
+        </p>
+      </article>
+
+      <article class="card manual-section" id="s2">
+        <h2>2. Комплект поставки и внешний вид</h2>
+        <p>В комплект поставки входят:</p>
+        <ul>
+          <li>модуль MASTER (на корпусе выгравировано «MASTER», маркировка контактов: GND, 2–10);</li>
+          <li>модуль SLAVE (на корпусе выгравировано «SLAVE», маркировка контактов аналогичная);</li>
+          <li>кабель USB Type-C для зарядки;</li>
+          <li>адаптер питания USB Type-A.</li>
+        </ul>
+        <p>
+          Габаритные размеры одного модуля: 100 × 66 × 33 мм. Масса: 150 г. Корпус выполнен
+          из прочного PETG-пластика методом 3D-печати и обеспечивает надёжную защиту электроники.
+        </p>
+        <p>
+          На нижней (тыльной) стороне каждого модуля установлено 5 неодимовых магнитов для удобного
+          крепления на металлических поверхностях — дверцах шкафов, щитах, металлоконструкциях.
+        </p>
+        <p>
+          Для подключения жил кабеля используются быстроразжимные пружинные клеммники WAGO,
+          позволяющие моментально подключать проводники без паяльника, винтов и специального
+          инструмента.
+        </p>
+      </article>
+
+      <article class="card manual-section" id="s3">
+        <h2>3. Технические характеристики</h2>
+        <div class="table-container">
+          <table class="nvidia-table">
+            <thead>
+              <tr><th>Параметр</th><th>Значение</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Количество каналов проверки</td><td>9 сигнальных линий + общий контакт GND (итого 10 контактов)</td></tr>
+              <tr><td>Ток короткого замыкания канала</td><td>до 30 мА (ограничен выходным драйвером AVR и режимом INPUT_PULLUP)</td></tr>
+              <tr><td>Дисплей</td><td>OLED 0,96″ (SSD1306), разрешение 128 × 64 пикселя</td></tr>
+              <tr><td>Поворот экрана</td><td>на 180° отдельной физической кнопкой</td></tr>
+              <tr><td>Питание</td><td>аккумулятор 18650, 3000 мА·ч (сменный)</td></tr>
+              <tr><td>Диапазон контроля напряжения АКБ</td><td>3,3–4,2 В с отображением процента и вольтажа</td></tr>
+              <tr><td>Индикация заряда</td><td>синий светодиод — заряжен, красный — идёт зарядка</td></tr>
+              <tr><td>Зарядка</td><td>USB Type-C, время полной зарядки 3–4 ч</td></tr>
+              <tr><td>Ток потребления в режиме работы</td><td>25–35 мА (зависит от количества светящихся пикселей OLED)</td></tr>
+              <tr><td>Время непрерывной работы от АКБ</td><td>до 90 часов</td></tr>
+              <tr><td>Энергосбережение</td><td>автоматическое отключение экрана после 3 мин бездействия</td></tr>
+              <tr><td>Подключение жил</td><td>быстроразжимные клеммники WAGO</td></tr>
+              <tr><td>Крепление</td><td>5 неодимовых магнитов на тыльной стороне</td></tr>
+              <tr><td>Корпус</td><td>3D-печатный PETG, 100 × 66 × 33 мм, масса 150 г</td></tr>
+              <tr><td>Платформа</td><td>Arduino (оптимизированный цикл опроса &lt; 500 мс)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card manual-section" id="s4">
+        <h2>4. Описание конструкции и органов управления</h2>
+        <p>Каждый модуль имеет:</p>
+        <ul>
+          <li>OLED-дисплей 0,96″ с построчным выводом состояния всех 10 жил (две колонки по 5 жил);</li>
+          <li>тумблер (выключатель) питания;</li>
+          <li>кнопку поворота экрана на 180°;</li>
+          <li>порт зарядки USB Type-C;</li>
+          <li>двухцветный светодиод индикации заряда (красный/синий);</li>
+          <li>быстроразжимные клеммники WAGO для подключения жил кабеля (GND, 2–10);</li>
+          <li>5 неодимовых магнитов на тыльной стороне корпуса.</li>
+        </ul>
+        <p>
+          Программный мониторинг напряжения аккумулятора отображает на экране процент заряда,
+          напряжение в вольтах и графическую иконку АКБ.
+        </p>
+      </article>
+
+      <article class="card manual-section" id="s5">
+        <h2>5. Подготовка к работе</h2>
+
+        <h3>5.1. Зарядка аккумулятора</h3>
+        <p>
+          Перед первым использованием полностью зарядите аккумулятор. Подключите кабель USB Type-C
+          к порту зарядки на боковой панели модуля. Во время зарядки горит красный светодиод,
+          по завершении — синий. Полная зарядка занимает 3–4 часа.
+        </p>
+
+        <h3>5.2. Включение</h3>
+        <p>
+          Переведите тумблер питания на боковой панели в положение «I». На дисплее появится экран
+          приветствия с наименованием устройства, обозначением модуля и идентификатором, например:
+        </p>
+        <div class="mono-block">Cable TESTER СТХ-10
+by NKS
+MASTER
+ID: #001</div>
+        <p>
+          Если после включения на экране отображается надпись «MASTER POWER OFF OR DISCONNECTED»
+          (или аналогичная), второй модуль выключен или не подключён к кабелю. Тестер при этом
+          остаётся в режиме ожидания.
+        </p>
+
+        <h3>5.3. Ориентация экрана</h3>
+        <p>
+          Если работать приходится с другой стороны устройства (например, при креплении на магнитах
+          внутри щита), нажмите кнопку поворота экрана — изображение мгновенно перевернётся на 180°.
+        </p>
+      </article>
+
+      <article class="card manual-section" id="s6">
+        <h2>6. Порядок проверки кабеля</h2>
+        <p>Проверка выполняется в один шаг и занимает несколько секунд:</p>
+        <ol>
+          <li>Подключите жилы одного конца проверяемого кабеля к клеммникам WAGO модуля MASTER (контакты GND, 2–10). Соблюдайте маркировку.</li>
+          <li>Подключите жилы второго конца кабеля к клеммникам модуля SLAVE.</li>
+          <li>Включите оба модуля тумблерами питания.</li>
+          <li>Тестер автоматически начнёт циклическую проверку. Результат по каждой жиле появится на экранах обоих модулей в две колонки (жилы 1–5 слева, 6–10 справа).</li>
+        </ol>
+        <div class="manual-note">
+          Во время проверки оба модуля отправляют и принимают тестовые импульсы, поэтому раскладку
+          жил видно одновременно с двух концов кабеля.
+        </div>
+      </article>
+
+      <article class="card manual-section" id="s7">
+        <h2>7. Чтение результатов на дисплее</h2>
+        <p>
+          Строка заголовка показывает наименование модуля (MASTER/SLAVE), уровень заряда аккумулятора
+          в процентах, напряжение и графическую иконку АКБ. Ниже — построчный статус каждой жилы.
+        </p>
+
+        <h3>7.1. Таблица индикации</h3>
+        <div class="table-container">
+          <table class="nvidia-table">
+            <thead>
+              <tr><th>Индикация</th><th>Значение</th><th>Действие</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2&gt;2 OK … 10&gt;10 OK</td>
+                <td>Целостность в норме: сигнал, отправленный по жиле, приходит на соответствующий контакт</td>
+                <td>Кабель исправен</td>
+              </tr>
+              <tr>
+                <td>2&gt;4! и 4&gt;2!</td>
+                <td>Пересортица: жилы 2 и 4 перепутаны местами</td>
+                <td>Найти и переобжать (перепаять) указанные жилы</td>
+              </tr>
+              <tr>
+                <td>3&gt;--x или 3&gt;-- X</td>
+                <td>Обрыв: импульс по 3-й жиле не приходит в течение всего слота</td>
+                <td>Проверить контакт и целостность жилы</td>
+              </tr>
+              <tr>
+                <td>KZ DETECTED, маркер [!] рядом с номерами жил</td>
+                <td>Короткое замыкание между двумя или более жилами</td>
+                <td>Найти место замыкания и устранить</td>
+              </tr>
+              <tr>
+                <td>[!] при отключённом SLAVE</td>
+                <td>Локальное КЗ на своей стороне — тестер обнаруживает его автономным опросом даже без парного модуля</td>
+                <td>Проверить провод, на котором показан маркер</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>7.2. Пример экрана с исправным кабелем</h3>
+        <div class="mono-block">MASTER  88% 4.0V
+
+1&gt;1 OK   6&gt;6 OK
+2&gt;2 OK   7&gt;7 OK
+3&gt;3 OK   8&gt;8 OK
+4&gt;4 OK   9&gt;9 OK
+5&gt;5 OK   10&gt;10 OK</div>
+
+        <h3>7.3. Пример индикации неисправностей</h3>
+        <p>
+          При наличии неисправностей на экране появляется надпись «KZ DETECTED» (или
+          «ERROR: SHORT CIRCUIT»), а рядом с номерами замкнутых жил — маркер [!].
+        </p>
+        <p>Примеры:</p>
+        <ul>
+          <li><b>2&gt;4 !</b> — жилы 2 и 4 перепутаны местами;</li>
+          <li><b>3&gt;-- X</b> — обрыв по 3-й жиле;</li>
+          <li><b>5&gt;[!] и 6&gt;[!]</b> — короткое замыкание между 5-й и 6-й жилами.</li>
+        </ul>
+      </article>
+
+      <article class="card manual-section" id="s8">
+        <h2>8. Ключевые возможности и преимущества</h2>
+        <p>Устройство обладает следующим функционалом:</p>
+        <ul>
+          <li>Проверка до 10 жил одновременно с использованием цифровых линий.</li>
+          <li>Двухсторонняя проверка (Master–Slave): оба модуля отправляют и принимают тестовые импульсы. Результат раскладки жил виден одновременно на обоих концах.</li>
+          <li>Точное определение перепутывания жил с отображением соответствия (например, 3&gt;5 !).</li>
+          <li>Мгновенная детекция коротких замыканий с индикацией «KZ DETECTED» и маркером [!].</li>
+          <li>Фиксация обрывов с чёткой индикацией отсутствия контакта (-- X).</li>
+          <li>Локальная диагностика: способность находить короткое замыкание на своей стороне даже при отключённом парном модуле (автономный опрос линий).</li>
+          <li>Низкое энергопотребление и функция энергосбережения (отключение экрана после 3 минут бездействия).</li>
+          <li>Поворот экрана на 180° отдельной кнопкой для удобной работы в щите.</li>
+          <li>Перезагрузка, запуск нового цикла проверки путём удержания кнопки поворота экрана 2–3 секунды, надпись «RETRY» на дисплее.</li>
+          <li>Быстрое подключение жил через клеммники WAGO без инструментов.</li>
+          <li>Вторая страница на экране отображает информацию: ID, версия прошивки, модель устройства, имя владельца, дата производства. Перейти можно нажатием кнопки поворота экрана 3 раза.</li>
+          <li>Магнитное крепление на металлоконструкциях.</li>
+        </ul>
+      </article>
+
+      <article class="card manual-section" id="s9">
+        <h2>9. Типичные неисправности и способы их устранения</h2>
+        <div class="table-container">
+          <table class="nvidia-table">
+            <thead>
+              <tr><th>Симптом</th><th>Рекомендуемые действия</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>На экране «MASTER POWER OFF OR DISCONNECTED»</td>
+                <td>Включите модуль SLAVE, убедитесь, что кабель (жилы) вставлены в клеммники обоих модулей до упора</td>
+              </tr>
+              <tr>
+                <td>Экран погас через несколько минут работы</td>
+                <td>Сработало энергосбережение (отключение экрана после 3 мин бездействия). Нажмите кнопку поворота экрана либо переподключите жилу в клеммнике</td>
+              </tr>
+              <tr>
+                <td>Все жилы показывают обрыв или [!]</td>
+                <td>Проверьте правильность ориентации (маркировка GND, 2–10 должна совпадать на обоих концах). GND всегда остаётся первым. Убедитесь в отсутствии КЗ в самом кабеле</td>
+              </tr>
+              <tr>
+                <td>Устройство не заряжается</td>
+                <td>Проверьте кабель и адаптер USB Type-C, состояние светодиода (красный — идёт зарядка)</td>
+              </tr>
+              <tr>
+                <td>Заряд на экране низкий, устройство отключается</td>
+                <td>Зарядите аккумулятор. При деградации АКБ замените её на новую 18650 (аккумулятор сменный)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card manual-section" id="s10">
+        <h2>10. Требования безопасности</h2>
+        <ul>
+          <li>Подключайте к тестеру только слаботочные кабели. Не подавайте на проверяемые линии внешнее напряжение (в том числе сетевое 220 В) — это приведёт к выходу устройства из строя.</li>
+          <li>Не разбирайте модули при включённом питании и подключённом кабеле зарядки.</li>
+          <li>Аккумулятор 18650 — литиевый. Не допускайте короткого замыкания его контактов, перегрева и механических повреждений. При замене соблюдайте полярность.</li>
+          <li>Не используйте тестер при видимых повреждениях корпуса, разъёмов, клеммников или кабеля зарядки.</li>
+        </ul>
+      </article>
+
+      <article class="card manual-section" id="s11">
+        <h2>11. Правила хранения и ухода</h2>
+        <ul>
+          <li>Храните устройство в сухом помещении при температуре от 0 до +40 °C, вдали от влаги и прямого солнечного света.</li>
+          <li>При длительном хранении (более одного месяца) заряжайте аккумулятор до 50–80 % и проверяйте уровень заряда один раз в 2–3 месяца.</li>
+          <li>Корпус очищайте сухой мягкой тканью. Не используйте растворители и абразивные средства.</li>
+        </ul>
+
+        <div class="manual-actions">
+          <a href="Manual_CTX-10.docx" download="Руководство_по_эксплуатации_CTX-10.docx" class="btn-sim-link">
+            <i class="fa-solid fa-file-word"></i> Скачать руководство (.docx)
+          </a>
+          <a href="index.html#simulator" class="btn-sim-link">
+            <i class="fa-solid fa-play"></i> Открыть симулятор
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div class="manual-bottom">
+    <a href="index.html" class="btn-sim-link">
+      <i class="fa-solid fa-arrow-left"></i> Вернуться на главную
+    </a>
+  </div>
+
+  <footer>
+    <div class="footer-info">
+      Разработчик: <b>NKS Lab</b>
+      <span class="footer-separator">|</span>
+      Модель: <b class="text-nvidia">CTX-10</b>
+      <span class="footer-separator">|</span>
+      Версия прошивки: <b class="text-nvidia">v1.2</b>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://t.me/CableTesterOfficial" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-telegram"></i>
+        Telegram
+      </a>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 Все права защищены.
+    </div>
+  </footer>
+
+</body>
+</html>
